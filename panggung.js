@@ -24,8 +24,8 @@ function Panggung(cv,o){
  const l=new THREE.DirectionalLight(0xfff3e2,1.7);l.position.set(170,420,260);l.castShadow=true;const q=innerWidth<700?2048:4096;l.shadow.mapSize.set(q,q);l.shadow.radius=5;l.shadow.bias=-.0004;l.shadow.normalBias=.5;Object.assign(l.shadow.camera,{left:-230,right:230,top:260,bottom:-230,near:50,far:1000});sc.add(l);
  const tepi=new THREE.DirectionalLight(0xbff6ff,.5);tepi.position.set(-260,160,-220);sc.add(tepi);
  let yaw=o.yaw,p=o.pitch,ant=0;
- const S={r,sc,g,cam,jarak:o.jarak,t:o.t,rasio:o.rasio,kini(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const s=r.getSize(new THREE.Vector2());if(s.x!==w||s.y!==h)r.setSize(w,h,false);cam.aspect=w/h;const d=S.jarak*Math.max(1,S.rasio/cam.aspect);cam.position.set(S.t.x+Math.sin(yaw)*Math.cos(p)*d,S.t.y+Math.sin(p)*d,S.t.z+Math.cos(yaw)*Math.cos(p)*d);cam.lookAt(S.t);cam.updateProjectionMatrix();r.render(sc,cam)},draw(){if(!ant)ant=requestAnimationFrame(()=>{ant=0;S.kini()})}};
- let a=null;cv.onpointerdown=e=>{a=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!a)return;yaw-=(e.clientX-a[0])*.007;p=Math.min(1.4,Math.max(.08,p+(e.clientY-a[1])*.005));a=[e.clientX,e.clientY];S.draw()};cv.onpointerup=cv.onpointercancel=()=>a=null;
+ const S={lampu:l,tepi,sudut(a,b){yaw=a;p=b},r,sc,g,cam,jarak:o.jarak,t:o.t,rasio:o.rasio,kini(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const s=r.getSize(new THREE.Vector2());if(s.x!==w||s.y!==h)r.setSize(w,h,false);cam.aspect=w/h;const d=S.jarak*Math.max(1,S.rasio/cam.aspect);cam.position.set(S.t.x+Math.sin(yaw)*Math.cos(p)*d,S.t.y+Math.sin(p)*d,S.t.z+Math.cos(yaw)*Math.cos(p)*d);cam.lookAt(S.t);cam.updateProjectionMatrix();r.render(sc,cam)},draw(){if(!ant)ant=requestAnimationFrame(()=>{ant=0;S.kini()})}};
+ let a=null;cv.onpointerdown=e=>{a=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!a)return;yaw-=(e.clientX-a[0])*.007;p=Math.min(1.4,Math.max(.08,p+(e.clientY-a[1])*.005));a=[e.clientX,e.clientY];S.saatGambar?S.saatGambar():S.draw()};cv.onpointerup=cv.onpointercancel=()=>a=null;
  const ro=new ResizeObserver(()=>S.kini());ro.observe(cv);return S}
 
 // plastik hasil cetak: garis lapisan halus yang memudar kalau terlalu rapat di layar
@@ -55,6 +55,7 @@ function board(){const g=new THREE.Group(),hj=kaca('#0b6b45',{roughness:.35}),ht
  for(const[x,z]of[[31,8],[31,18]]){g.add(tabung(3.7,3.7,8.5,mat('#23465e',{roughness:.35}),x,14,z,36));g.add(tabung(3.3,3.3,.3,pk,x,18.35,z,36))}
  add(8,5.5,5,pt,16,12.4,24,.5,.3);return g}
 
+window.ALAT3D={Panggung,kotak,tabung,pipa,mat,kaca,kanvas,jalurBulat,bayang,warna,lantai,V};
 let h;try{h=Panggung($('cv'),{yaw:.5,pitch:.33,jarak:1010,rasio:1.08,t:V(4,112,0)})}catch(e){console.warn(e)}
 if(!h){$('stage').innerHTML='<img src="foto/kit-advance.webp" alt="Trainer kit ESP32">'}
 else{

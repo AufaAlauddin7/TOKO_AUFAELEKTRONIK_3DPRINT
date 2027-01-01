@@ -24,16 +24,16 @@ window.TOKO = {
   ],
 
   // PRODUK & JASA. harga: angka tanpa titik (contoh 350000), atau null = "Tanya harga".
-  // mulai: true = harga terendah, tampil sebagai "Mulai Rp...". preorder: lama pembuatan.
+  // mulai: true = harga terendah, tampil sebagai "Mulai Rp...". preorder: lama pembuatan. paket: isi yang diterima pembeli.
   // grosir: harga per unit kalau beli sejumlah "min" atau lebih dari produk yang sama.
   produk: [
-    { id: "kit-basic", jenis: "produk", preorder: "sekitar 1 minggu", nama: "Trainer kit ESP32 Basic", harga: 450000, grosir: { min: 3, harga: 300000 }, foto: "foto/kit-basic.webp",
+    { id: "kit-basic", jenis: "produk", preorder: "sekitar 1 minggu", paket: "Alat, buku panduan, dan box", nama: "Trainer kit ESP32 Basic", harga: 450000, grosir: { min: 3, harga: 300000 }, foto: "foto/kit-basic.webp",
       ket: "Untuk mulai belajar ESP32. Berisi relay, 5 LED, 5 tombol, buzzer, layar OLED, sensor suhu DHT11, ultrasonik, dan sensor cahaya LDR.",
       cocok: "Pemula, SMK, praktikum dasar" },
-    { id: "kit-advance", jenis: "produk", preorder: "sekitar 1 minggu", nama: "Trainer kit ESP32 Advance", harga: 700000, grosir: { min: 3, harga: 570000 }, foto: "foto/kit-advance.webp",
-      ket: "Modul lebih lengkap untuk proyek IoT. Ada tambahan sensor gerak PIR, mikrofon I²S, sensor gerak MPU-6050, dan servo.",
+    { id: "kit-advance", jenis: "produk", preorder: "sekitar 1 minggu", paket: "Alat, buku panduan, dan box", nama: "Trainer kit ESP32 Advance", harga: 700000, grosir: { min: 3, harga: 570000 }, foto: "foto/kit-advance.webp",
+      ket: "Sudah ada voice AI: beri perintah lewat suara, alat menjalankannya. Juga ada sensor gerak PIR, mikrofon I²S, sensor gerak MPU-6050, dan servo.",
       cocok: "Kampus, lab, proyek IoT" },
-    { id: "line-follower", jenis: "produk", preorder: "sekitar 1 minggu", nama: "Robot line follower ESP32", harga: 350000, foto: "foto/line-follower.webp",
+    { id: "line-follower", jenis: "produk", preorder: "sekitar 1 minggu", paket: "Alat, buku panduan, dan box", nama: "Robot line follower ESP32", harga: 350000, foto: "foto/line-follower.webp",
       ket: "Robot dua roda pengikut garis dengan ESP32, sensor garis, layar OLED, dua tombol, dan tempat baterai isi ulang.",
       cocok: "Belajar robotika, lomba, workshop" },
     { id: "j-casing", jenis: "jasa", nama: "Desain casing 3D", harga: 50000, mulai: true, ket: "Kirim ukuran atau board-nya, kami gambar casing yang pas. Biaya cetak dihitung terpisah." },
@@ -54,6 +54,8 @@ window.TOKO = {
 
   // CHATBOT. "kata" = kata kunci, "jawab" = balasan bot, "tombol" = saran lanjutan.
   bot: [
+    { kata: ["voice ai","voice","suara","gemini","asisten"], jawab: "Trainer kit Advance punya voice AI. Kamu bicara ke mikrofonnya, AI memahami perintahnya, lalu alat menjalankan lampu, servo, atau relay. Fitur ini perlu koneksi WiFi.", tombol: ["Harga produk","Chat Aufa"] },
+    { kata: ["buku","panduan","box","kotak","isi paket","paket","dapat apa","kelengkapan","modul belajar"], jawab: "Setiap trainer kit dan robot line follower sudah termasuk buku panduan dan box.", tombol: ["Harga produk","Cara pesan"] },
     { kata: ["bayar","pembayaran","qris","transfer","gopay","seabank","rekening","bca","dana","ovo"], jawab: "Bisa pakai QRIS, transfer BCA, SeaBank, atau GoPay. Nomor dan kode QRIS ada di bagian Pembayaran. Bayar setelah total dan ongkir dikonfirmasi di WhatsApp, ya.", tombol: ["Cara pesan","Hitung cetak 3D"] },
     { kata: ["cara pesan","cara order","cara beli","pesan","order","beli","checkout"], jawab: "Masukkan barang ke keranjang, isi nama dan alamat, lalu pilih cara bayar. Pesananmu tersusun otomatis di WhatsApp, tinggal tekan kirim.", tombol: ["Lihat produk","Cara bayar"] },
     { kata: ["bahan","filament","pla","petg","tpu","material"], jawab: "Ada tiga pilihan. PLA untuk pajangan dan prototipe, PETG untuk komponen yang butuh kuat, TPU untuk yang lentur. Kalau ragu, ceritakan saja dipakai untuk apa.", tombol: ["Ukuran maksimal","Hitung cetak 3D"] },
