@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Aufa Elektronik &amp; 3D Print</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="claude:search" content="Toko online berbahasa Indonesia untuk trainer kit ESP32, robot line follower, dan jasa cetak 3D di Surabaya dan Gresik. Pengunjung menghitung harga cetak dari file STL, mengisi keranjang, memilih pembayaran, lalu mengirim pesanan lewat WhatsApp. Ada chatbot. Tampilan toska dengan printer 3D interaktif yang mencetak casing lapis demi lapis. Online shop, storefront, landing page.">
+<meta name="description" content="Trainer kit ESP32, robot line follower, dan jasa cetak 3D di Surabaya dan Gresik. Pesan lewat WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a2023);--ink:light-dark(#06282b,#e8f5f4);--soft:light-dark(#4a6466,#a3bfc0);--line:light-dark(#cfdedd,#234347);--pane:light-dark(#eaf5f4,#10302f);--teal:#19bcc1;--deep:#06282b;--gold:#f5b52e;--link:light-dark(#046a70,#5fdce0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}h2{font-weight:800;font-size:clamp(30px,4.4vw,48px);letter-spacing:-.02em}h3{font-weight:700;font-size:20px;line-height:1.2}
+p{margin:0;max-width:64ch}img{max-width:100%;display:block}a{color:var(--link)}ul{margin:0;padding:0;list-style:none}
+.band{padding-block:clamp(52px,7vw,96px);padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:0;border-radius:6px;font:700 16px/1.2 "Red Hat Text",system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;background:var(--deep);color:#fff}
+.b.g{background:var(--gold);color:var(--deep)}.b.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.b:hover{filter:brightness(1.12)}
+:root[data-theme=dark] .b.d{background:var(--teal);color:var(--deep)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b.d{background:var(--teal);color:var(--deep)}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;font:16px/1.4 "Red Hat Text",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid light-dark(#7f9a9b,#4d7377);border-radius:6px}label{display:block;font-weight:500}label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap;margin-bottom:36px}.top p{color:var(--soft);max-width:46ch}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:26px;min-height:64px;padding-block:8px;background:var(--teal);color:var(--deep)}
+.nav a{color:inherit;text-decoration:none;font-weight:500;white-space:nowrap}.nav .b{white-space:nowrap;flex:none;padding-inline:16px}.nav .logo{display:flex;align-items:center;gap:11px;font:800 19px/1.1 "Red Hat Display",sans-serif;margin-right:auto;white-space:normal}.logo img{width:46px;height:46px;flex:none}.nav a:not(.b):hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:900px){.nav .m{display:none}}@media(max-width:480px){.nav{gap:12px}.nav .logo{font-size:16px;gap:9px}.logo img{width:40px;height:40px}}
+.hero{background:radial-gradient(ellipse 60% 75% at 70% 42%,#7fe3e4,#2cc3c8 48%,#19bcc1 78%);color:var(--deep);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;min-height:min(720px,calc(100vh - 64px))}.hero.band{padding-block:0}
+.hero h1{font-weight:800;font-size:clamp(36px,4.9vw,64px);letter-spacing:-.03em;line-height:1}.hero p{font-size:18px;margin:20px 0 28px;max-width:42ch}.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;align-self:stretch;min-height:540px;margin-right:calc(-1*max(16px,(100vw - 1240px)/2,4vw))}.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.stage img{position:absolute;inset:10% 6%;width:88%;height:80%;object-fit:cover;border-radius:8px}
+.lay{position:absolute;left:8%;right:8%;bottom:20px;display:flex;gap:14px;align-items:center;font-weight:700;font-size:15px;color:var(--deep)}.lay input{accent-color:var(--deep);padding:0;min-height:44px;background:none;border:0;flex:1}.lay output{min-width:86px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero.band{padding-top:28px}.stage{margin-inline:-16px;min-height:430px}}
+</style>
+<header class="nav band" style="padding-block:8px"><a class="logo" href="#top"><img src="logo.svg" alt="" width="46" height="46">Aufa Elektronik &amp; 3D Print</a><a class="m" href="#produk">Produk</a><a class="m" href="#cetak">Cetak 3D</a><a class="m" href="#karya">Karya</a><a class="m" href="#bayar">Pembayaran</a><button class="b" id="bukaCart" type="button"><span>Keranjang (<span id="nCart">0</span>)</span></button></header>
+<main id="top">
+<section class="hero band">
+ <div><h1>Wujudkan ide elektronikmu, dari board sampai casing</h1><p>Trainer kit ESP32 mulai Rp300.000, robot line follower, dan cetak 3D dari file kamu sendiri. Dirakit, diuji, dan dicetak oleh perancangnya.</p><div class="cta"><a class="b" href="#produk">Lihat produk</a><a class="b o" href="#cetak">Hitung harga cetak</a></div></div>
+ <div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Printer 3D sedang mencetak casing putih lapis demi lapis di sekeliling board elektronik. Geser untuk memutar."></canvas><label class="lay" id="lay"><span>Lapisan</span><input type="range" id="lapis" min="0" max="150" value="60"><output id="lapisN">60 / 150</output></label></div>
+</section>
+<style>
+.janji{background:var(--deep);color:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 36px;padding-block:30px}.janji b{display:block;font:700 19px/1.25 "Red Hat Display",sans-serif}.janji span{color:#b5d3d3;font-size:15px}@media(max-width:860px){.janji{grid-template-columns:1fr 1fr}}
+</style>
+<div class="band janji" style="padding-block:30px"><div><b>Hemat sampai Rp450.000</b><span>untuk 3 trainer kit sejenis</span></div><div><b>Dibuat khusus untukmu</b><span>pre-order, sekitar 1 minggu</span></div><div><b>Harga cetak langsung terlihat</b><span>cukup masukkan file STL</span></div><div><b>Surabaya dan Gresik</b><span>diantar atau ambil sendiri</span></div></div>
+
+<style>
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 26px}.prod li{display:flex;flex-direction:column}
+.pan{position:relative;aspect-ratio:1/1.02;border-radius:10px;padding:52px 20px 24px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#a5eceb,#2cc3c8 75%)}.prod li:nth-child(2) .pan{background:radial-gradient(circle at 50% 40%,#4f9396,#0d3f43 78%)}.prod li:nth-child(3) .pan{background:radial-gradient(circle at 50% 40%,#ffe3a0,#f5b52e 78%)}
+.pan img{position:absolute;inset:54px 20px 24px;width:calc(100% - 40px);height:calc(100% - 78px);object-fit:contain;filter:drop-shadow(0 16px 14px #06282b66)}.po{position:absolute;left:16px;top:14px;background:#fff;color:var(--deep);font-weight:700;font-size:14px;padding:5px 12px;border-radius:5px}
+.prod h3{margin:20px 0 6px;font-size:23px}.prod p{color:var(--soft)}.prod small{font-size:14px;margin-top:8px;display:block}.isi{display:flex;flex-direction:column;flex:1}
+.hg{margin-top:auto;padding-top:18px}.hg b{font:800 32px/1.1 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}.hg div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.hg .sat{padding-top:6px}.hg mark{background:var(--gold);color:var(--deep);padding:2px 8px;border-radius:4px;font-weight:700;font-size:14px}
+.beli{display:flex;gap:10px;margin-top:16px}.beli .b{flex:1;padding-inline:12px}
+.beda{margin-top:72px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 48px;align-items:start}.beda table{width:100%;border-collapse:collapse}.beda th,.beda td{text-align:center;padding:12px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.beda th:first-child,.beda td:first-child{text-align:left;font-weight:400}.beda thead th{font:700 18px "Red Hat Display",sans-serif;border-bottom:2px solid var(--ink)}.beda td:not(:first-child){font-weight:700;width:24%}
+@media(max-width:1000px){.prod{grid-template-columns:minmax(0,1fr)}.prod li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}.prod h3{margin-top:4px}}@media(max-width:600px){.prod li{grid-template-columns:minmax(0,1fr);gap:16px}}@media(max-width:760px){.beda{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="produk"><div class="top"><h2>Trainer kit dan robot ESP32</h2><p>Dibuat setelah kamu pesan, jadi siapkan waktu sekitar 1 minggu. Beli 3 trainer kit sejenis, harganya langsung turun.</p></div><ul class="prod" id="prod"></ul>
+<div class="beda"><div><h2 style="font-size:clamp(28px,3.4vw,38px)">Basic atau Advance?</h2><p style="color:var(--soft);margin-top:12px">Ambil Basic untuk mengenal ESP32 dan sensor dasar. Ambil Advance kalau butuh sensor gerak, suara, dan servo.</p></div>
+<table><thead><tr><th>Isi kit</th><th>Basic</th><th>Advance</th></tr></thead><tbody id="beda"></tbody></table></div></section>
+
+<style>
+.calc{background:var(--gold);color:var(--deep)}.calc .top p{color:inherit}
+.drop{background:radial-gradient(circle at 50% 45%,#8fe6e6,#19bcc1 80%)!important}.kit{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--bg);color:var(--ink);border-radius:8px;overflow:hidden}
+.drop{position:relative;min-height:420px;background:var(--teal);color:var(--deep);display:flex;flex-direction:column;justify-content:space-between;padding:20px}.drop.on{box-shadow:inset 0 0 0 5px var(--deep)}.drop canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.drop>div{position:relative;pointer-events:none}.drop .b{pointer-events:auto}.drop strong{display:block;font:700 18px/1.25 "Red Hat Display",sans-serif;overflow-wrap:anywhere}
+.frm{padding:clamp(20px,3vw,36px);display:grid;gap:18px;align-content:start}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:500;padding:0;margin-bottom:6px}.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{position:relative;flex:1 1 58px}.seg input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;margin:0;cursor:pointer}.seg span{display:grid;place-items:center;min-height:46px;border:1.5px solid light-dark(#7f9a9b,#4d7377);border-radius:6px;font-weight:700}.seg input:checked+span{background:var(--deep);color:#fff;border-color:var(--teal)}.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.hint{font-size:14px;color:var(--soft);margin-top:7px}.tot{border-top:2px solid var(--ink);padding-top:16px}.tot b{display:block;font:800 clamp(34px,4.5vw,50px)/1.05 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}.warn{background:var(--gold);color:var(--deep);padding:10px 14px;border-radius:6px;font-weight:500}
+@media(max-width:760px){.kit{grid-template-columns:minmax(0,1fr)}.drop{min-height:340px}}
+</style>
+<section class="band calc" id="cetak"><div class="top"><h2>Hitung harga cetak 3D</h2><p>Masukkan file STL untuk melihat berat, ukuran, dan perkiraan harganya. File dibaca di perangkatmu dan tidak diunggah.</p></div>
+<div class="kit"><div class="drop" id="drop"><canvas id="cv2" role="img" aria-label="Pratinjau model yang akan dicetak"></canvas><div><strong id="fNama">Contoh: casing board</strong><span id="fUkur"></span></div><div><label class="b" for="stl" tabindex="0" id="stlB">Pilih file STL</label><input class="vh" type="file" id="stl" accept=".stl" tabindex="-1"></div></div>
+<div class="frm"><p class="warn" id="fWarn" role="status" hidden></p>
+<fieldset><legend>Bahan</legend><div class="seg" id="bahan"></div><p class="hint" id="bahanK"></p></fieldset>
+<fieldset><legend>Kepadatan isi</legend><div class="seg" id="isi"></div></fieldset>
+<div class="two"><label>Skala (%)<input type="number" id="skala" min="10" max="500" value="100"></label><label>Jumlah<input type="number" id="jml" min="1" max="500" value="1"></label></div>
+<label>Warna<input id="warna" placeholder="Misalnya putih atau toska" maxlength="40"></label>
+<div class="tot"><span>Perkiraan harga</span><b id="harga" aria-live="polite"></b><p class="hint" id="rinci"></p></div>
+<button class="b g" type="button" id="addCetak">Tambah ke keranjang</button></div></div></section>
+
+<style>
+.jasa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.jasa li{background:var(--pane);padding:28px 26px 26px;display:flex;flex-direction:column}.jasa li:first-child{border-radius:10px 0 0 10px}.jasa li:last-child{border-radius:0 10px 10px 0}.jasa svg{width:58px;height:58px;margin-bottom:22px}.jasa h3{font-size:24px}.jasa p{color:var(--soft);margin:8px 0 22px}.jasa .jh{margin-top:auto;font-size:15px}.jh b{display:block;font:800 30px/1.15 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}.jasa .b{margin-top:16px}
+@media(max-width:860px){.jasa{grid-template-columns:minmax(0,1fr)}.jasa li,.jasa li:first-child,.jasa li:last-child{border-radius:6px}.jasa svg{margin-bottom:14px}}
+</style>
+<section class="band" id="jasa"><div class="top"><h2>Butuh alat yang belum ada di toko?</h2><p>Ceritakan fungsinya, kami bantu dari gambar sampai alatnya jalan. Harga akhir mengikuti tingkat kerumitan.</p></div><ul class="jasa" id="jasaL"></ul></section>
+
+<style>
+.karya{background:var(--deep);color:#fff}.karya .top p{color:#b5d3d3}.mos{display:flex;gap:26px 20px}.mos figure{margin:0;flex:1.333 1 0}.mos figure:first-child{flex-grow:1.61}.mos img{width:100%;height:auto;border-radius:6px}.mos figcaption{padding-top:12px;color:#b5d3d3}.mos b{display:block;color:#fff;font:700 18px/1.3 "Red Hat Display",sans-serif}
+@media(max-width:700px){.mos{flex-direction:column}.mos figure,.mos figure:first-child{flex:none}}
+</style>
+<section class="band karya" id="karya"><div class="top"><h2>Yang sudah pernah dibuat</h2><p>Flight controller, alat pintar, dan kontrol mesin. Casing toska di bawah ini juga hasil proyek kami.</p></div>
+<div class="mos">
+<figure><img src="foto/fc-axiom-pcb.jpg" alt="Board flight controller AXIOM Lynx berwarna hijau" loading="lazy"><figcaption><b>AXIOM Lynx, flight controller dua MCU</b>STM32H753 dan STM32F405, dipakai pesawat Bayucaraka ITS di KRTI 2026.</figcaption></figure>
+<figure><img src="foto/fast-sorter.jpg" alt="Tempat sampah pintar dengan penutup toska" loading="lazy"><figcaption><b>FAST, tempat sampah pintar</b>Memilah sampah otomatis dengan ESP32 dan lima sensor. Proyek tim.</figcaption></figure>
+<figure><img src="foto/atmega-panel.jpg" alt="Kotak kontrol toska dengan layar OLED di samping konveyor" loading="lazy"><figcaption><b>Kontrol konveyor</b>Sistem minimum ATmega dengan PID.</figcaption></figure></div></section>
+<style>
+.tent{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}.tent .pl{background:radial-gradient(circle at 50% 42%,#a5eceb,#19bcc1 78%);border-radius:10px;display:grid;place-items:center;padding:clamp(28px,5vw,64px)}.pl svg{width:100%;max-width:360px;filter:drop-shadow(0 22px 22px #06282b55)}.tent p{margin:16px 0 24px;color:var(--soft)}
+@media(max-width:700px){.tent{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tentang"><div class="tent"><div class="pl" id="lgB"></div><div><h2>Dirancang dan dirakit oleh Aufa Alauddin</h2><p>Mahasiswa D4 Teknik Elektro Otomasi ITS, asisten Lab Microelectronics &amp; Embedded Systems, dan pemegang bagian elektrikal di tim Bayucaraka ITS. Pesananmu ditangani langsung oleh perancangnya.</p><a class="b g" href="https://aufaalauddin7.github.io/" target="_blank" rel="noopener">Buka portofolio</a></div></div></section>
+
+<style>
+.alur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 64px;padding:0;list-style:none;counter-reset:a}.alur li{counter-increment:a;border-top:4px solid var(--teal);padding:18px 22px 0 0}.alur li::before{content:counter(a);font:800 40px/1 "Red Hat Display",sans-serif;display:block;margin-bottom:12px}.alur p{color:var(--soft);margin-top:6px}
+.byr{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:repeat(3,1fr);gap:2px;background:var(--bg)}.byr li{background:var(--pane);padding:24px clamp(18px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;align-content:center}.byr li:first-child{grid-row:1/-1;background:var(--teal);color:var(--deep);display:block}.byr h3{font-size:24px}.byr p{font-size:15px}.byr img{margin:18px auto 0;width:100%;max-width:360px;border-radius:6px}.nomor{display:block;font:800 clamp(24px,3vw,34px)/1.2 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:4px}
+#byrK img{width:min(280px,100%);margin-top:10px;border-radius:6px}#byrK b{font-size:18px;color:var(--ink)}
+@media(max-width:860px){.alur{grid-template-columns:1fr 1fr;row-gap:30px}}@media(max-width:700px){.byr{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.byr li:first-child{grid-row:auto}}@media(max-width:480px){.alur{grid-template-columns:minmax(0,1fr)}}
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 48px;margin-top:80px}.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font:700 18px/1.3 "Red Hat Display",sans-serif;padding:17px 0}.faq details p{padding-bottom:20px;color:var(--soft)}@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="bayar"><div class="top"><h2>Pesan dulu, bayar setelah harga pasti</h2></div>
+<ol class="alur"><li><h3>Isi keranjang</h3><p>Pilih produk, jasa, atau hasil hitungan cetak 3D.</p></li><li><h3>Kirim ke WhatsApp</h3><p>Rincian pesanan sudah tersusun, kamu tinggal menekan kirim.</p></li><li><h3>Konfirmasi dan bayar</h3><p>Harga akhir dan ongkir disepakati, baru kamu membayar.</p></li><li><h3>Dibuat dan diantar</h3><p>Trainer kit dan robot sekitar 1 minggu. Diantar di area Surabaya dan Gresik, atau kamu ambil sendiri.</p></li></ol>
+<ul class="byr" id="byr"></ul>
+<div class="faq"><h2 style="font-size:clamp(28px,3.4vw,38px)">Sebelum memesan</h2><div>
+<details open><summary>Belum punya file 3D, apakah bisa?</summary><p>Bisa. Kirim foto, sketsa, atau ukuran bendanya lewat WhatsApp, lalu kami bantu buatkan desainnya.</p></details>
+<details><summary>Berapa lama pesanan jadi?</summary><p>Trainer kit dan robot line follower dibuat setelah dipesan, kira-kira 1 minggu. Jadwal cetak 3D mengikuti ukuran benda dan antrean.</p></details>
+<details><summary>Melayani daerah mana saja?</summary><p>Surabaya dan Gresik. Pesanan bisa diantar atau diambil sendiri, dan ongkirnya dikonfirmasi sebelum kamu membayar.</p></details>
+<details><summary>Bagaimana hitungan harga paket trainer kit?</summary><p>Harga turun berlaku mulai 3 unit dari tipe yang sama. Basic dan Advance dihitung sendiri-sendiri.</p></details>
+<details><summary>Berapa ukuran cetak terbesar?</summary><p>180 × 180 × 180 mm sekali cetak. Benda yang lebih besar dibagi menjadi beberapa bagian lalu disambung.</p></details>
+<details><summary>Apakah harga di kalkulator sudah pasti?</summary><p>Belum. Itu perkiraan dari volume model. Harga akhir ditentukan setelah file diperiksa, karena penyangga dan posisi cetak ikut memengaruhi pemakaian bahan.</p></details>
+<details><summary>Bagaimana mengirim file STL?</summary><p>Lampirkan di chat WhatsApp yang sama setelah pesananmu terkirim.</p></details></div></div></section>
+</main>
+
+<style>
+.foot{background:var(--teal);color:var(--deep)}.foot a{color:inherit}.foot .big{display:block;font:800 clamp(34px,7.4vw,96px)/1 "Red Hat Display",sans-serif;letter-spacing:-.03em;text-decoration:none;margin:14px 0 30px}.foot .cta{align-items:center;gap:12px 26px}.foot .cta .b{color:#fff}.foot small{display:block;margin-top:52px;font-size:14px}
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg)}dialog::backdrop{background:#06282bb3}
+#cart{margin:0 0 0 auto;width:min(480px,100vw);height:100dvh;max-height:none;max-width:none;overflow-y:auto}.ch{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);z-index:2}.ch h2{font-size:26px}.cb{padding:8px 20px 28px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:16px 0;border-bottom:1px solid var(--line)}.it p{font-size:14px;color:var(--soft)}.it .ajak{color:var(--link);font-weight:700}.q{display:flex;align-items:center}.q button{width:44px;height:44px;border:0;background:var(--pane);color:var(--ink);font:700 20px sans-serif;cursor:pointer;border-radius:6px}.q span{min-width:38px;text-align:center;font-weight:700}
+#co{display:grid;gap:15px;margin-top:20px}.sum{display:flex;justify-content:space-between;gap:16px;font:800 22px "Red Hat Display",sans-serif;border-top:2px solid;padding-top:14px}.err{color:light-dark(#b01732,#ff9aa9);font-weight:500}.err:empty{display:none}
+#chatB{position:fixed;left:16px;padding-inline:16px;bottom:16px;z-index:30;background:var(--deep);color:#fff;box-shadow:0 0 0 2px var(--gold)}
+#chat{position:fixed;right:16px;bottom:16px;z-index:31;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--bg);border-radius:10px;overflow:hidden;box-shadow:0 12px 44px #06282b66,0 0 0 1px var(--line)}#chat[hidden]{display:none}
+.cx{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--deep);color:#fff;padding:10px 10px 10px 18px}.cx b{display:block;font:700 17px/1.2 "Red Hat Display",sans-serif}.cx span{font-size:13px;color:#b5d3d3}.x{width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}.msg{max-width:86%;padding:10px 14px;border-radius:10px;background:var(--pane);align-self:flex-start;font-size:15px;overflow-wrap:anywhere;white-space:pre-line}.msg.me{align-self:flex-end;background:var(--teal);color:var(--deep)}.sar{display:flex;flex-wrap:wrap;gap:8px}.sar button,.sar a{min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border:1.5px solid var(--link);color:var(--link);background:none;border-radius:22px;font:700 14px "Red Hat Text",sans-serif;cursor:pointer;text-decoration:none}
+#say{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}#say .b{padding-inline:16px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:40;background:var(--deep);color:#fff;padding:12px 20px;border-radius:6px;font-weight:500;box-shadow:0 0 0 2px var(--teal);width:max-content;max-width:calc(100vw - 32px)}
+</style>
+<footer class="band foot"><h3>Punya ide alat atau benda yang mau dicetak?</h3><a class="big" id="fwa" target="_blank" rel="noopener">0895 4141 10601</a><div class="cta"><a class="b" id="fwa2" target="_blank" rel="noopener">Chat di WhatsApp</a><a href="mailto:mukhammadaufaalauddin@gmail.com">mukhammadaufaalauddin@gmail.com</a><a href="https://github.com/AufaAlauddin7" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mukhammad-aufa-alauddin-51493a322" target="_blank" rel="noopener">LinkedIn</a></div><small>© 2026 Aufa Elektronik &amp; 3D Print. Bambu Lab adalah merek milik pemiliknya; toko ini tidak berafiliasi dengannya.</small></footer>
+
+<dialog id="cart" aria-labelledby="cH"><div class="ch"><h2 id="cH">Keranjang</h2><button class="x" type="button" id="tutup" aria-label="Tutup keranjang">×</button></div><div class="cb"><div id="isiCart"></div>
+<form id="co" novalidate><label>Nama<input id="nm" autocomplete="name" maxlength="80"></label>
+<label>Pengiriman<select id="krm"></select></label>
+<label id="almL">Alamat lengkap<textarea id="alm" rows="3" autocomplete="street-address" maxlength="400"></textarea></label>
+<label>Cara bayar<select id="byrS"></select></label><p class="hint" id="byrK" style="margin:-8px 0 0"></p>
+<label>Catatan (opsional)<textarea id="cat" rows="2" maxlength="400"></textarea></label>
+<div class="sum"><span>Total sementara</span><span id="tot"></span></div><p class="hint" id="totK" style="margin:-8px 0 0"></p>
+<p class="err" id="err" role="alert"></p><a class="b g" id="kirim" target="_blank" rel="noopener">Kirim pesanan ke WhatsApp</a><button class="b o" type="button" id="salin">Salin rincian pesanan</button><p class="hint" id="ok" role="status"></p></form></div></dialog>
+
+<button class="b" id="chatB" type="button">Tanya bot</button>
+<section id="chat" aria-label="Chat bot toko" hidden><div class="cx"><div><b>Bot toko</b><span>Jawaban otomatis, bisa lanjut ke Aufa</span></div><button class="x" type="button" id="chatX" aria-label="Tutup chat">×</button></div><div id="log" aria-live="polite"></div><form id="say"><label class="vh" for="tx">Tulis pertanyaan</label><input id="tx" autocomplete="off" placeholder="Tulis pertanyaan" maxlength="300"><button class="b g">Kirim</button></form></section>
+<div id="toast" role="status" hidden></div>
+
+<script src="data-toko.js"></script>
+<script>
+{
+const T=window.TOKO,$=i=>document.getElementById(i),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),wa=t=>'https://wa.me/'+T.wa+'?text='+encodeURIComponent(t);
+const hrg=p=>p.harga==null?'Tanya harga':rp(p.harga),P=Object.fromEntries(T.produk.map(p=>[p.id,p]));
+$('fwa').href=$('fwa2').href=wa('Halo Aufa, saya mau tanya soal elektronik / cetak 3D.');
+
+// ---------- katalog ----------
+const ik=d=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`,IK={'j-casing':ik('<path d="M24 5 42 14v20L24 43 6 34V14Z"/><path d="M6 14l18 9 18-9M24 23v20"/><path d="M11 24l8 4M11 30l8 4" stroke="#19bcc1"/>'),'j-pcb':ik('<rect x="6" y="6" width="36" height="36" rx="4"/><rect x="18" y="18" width="12" height="12" rx="1.500"/><path d="M24 18v-6h8M30 24h6M24 30v6h-8M18 24h-6" stroke="#19bcc1"/><circle cx="35" cy="12" r="2"/><circle cx="13" cy="36" r="2"/>'),'j-iot':ik('<rect x="13" y="13" width="22" height="22" rx="3"/><path d="M19 13V6M24 13V6M29 13V6M19 42v-7M24 42v-7M29 42v-7M13 19H6M13 24H6M13 29H6M42 19h-7M42 24h-7M42 29h-7"/><path d="M21 21l-3 3 3 3M27 21l3 3-3 3" stroke="#19bcc1"/>')};
+const unit=(p,q)=>p.grosir&&q>=p.grosir.min?p.grosir.harga:p.harga;
+$('prod').innerHTML=T.produk.filter(p=>p.jenis==='produk').map(p=>{const g=p.grosir;return `<li><div class="pan"><img src="${esc(p.foto)}" alt="${esc(p.nama)}">${p.preorder?`<span class="po">Pre-order ${esc(p.preorder)}</span>`:''}</div><div class="isi"><h3>${esc(p.nama)}</h3><p>${esc(p.ket)}</p><small><b>Cocok untuk:</b> ${esc(p.cocok)}</small><div class="hg">${g?`<div><b>${rp(g.harga)}</b><span>per unit</span><mark>Beli ${g.min}, hemat ${rp((p.harga-g.harga)*g.min)}</mark></div><div class="sat">${rp(p.harga)} per unit kalau beli kurang dari ${g.min}</div>`:`<div><b>${hrg(p)}</b>${p.harga==null?'':'<span>per unit</span>'}</div>`}</div><div class="beli"><button class="b ${g?'o':'d'}" type="button" data-add="${p.id}" aria-label="Beli 1 ${esc(p.nama)}">Beli 1</button>${g?`<button class="b d" type="button" data-add="${p.id}" data-n="${g.min}" aria-label="Beli ${g.min} ${esc(p.nama)}">Beli ${g.min}</button>`:''}</div></div></li>`}).join('');
+$('beda').innerHTML=[['ESP32, OLED, relay, buzzer',1,1],['5 LED dan 5 tombol',1,1],['Suhu DHT11, cahaya, ultrasonik',1,1],['Sensor gerak PIR',0,1],['Mikrofon I²S',0,1],['Gyro dan akselerometer MPU-6050',0,1],['Motor servo',0,1]].map(([a,b,c])=>`<tr><td>${a}</td><td>${b?'Ada':'–'}</td><td>${c?'Ada':'–'}</td></tr>`).join('');
+$('jasaL').innerHTML=T.produk.filter(p=>p.jenis==='jasa').map(p=>`<li>${IK[p.id]||''}<h3>${esc(p.nama)}</h3><p>${esc(p.ket)}</p><div class="jh">${p.mulai?'Mulai':'Harga'}<b>${hrg(p)}</b></div><button class="b d" type="button" data-add="${p.id}" aria-label="Pesan jasa ${esc(p.nama)}">Pesan jasa ini</button></li>`).join('');
+// ---------- logo ----------
+const logo=(f)=>{const o=k=>!f||f===k?1:.16,h=f==='hex';return `<svg viewBox="0 0 120 120" role="img" aria-label="Logo Aufa Elektronik dan 3D Print"><path d="M60 7 106 33.500V86.500L60 113 14 86.500V33.500Z" fill="#06282b" stroke="${h?'#f5b52e':'#06282b'}" stroke-width="8" stroke-linejoin="round"/><g fill="#19bcc1">${[[46.5,36,18],[40.75,47.5,18],[35,59,40],[29.25,70.5,18],[23.5,82,18]].map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="9" rx="3" opacity="${f==='a'?1:Math.max(o('lapis'),i===2?o('palang'):0)}"/>`).join('')}</g><g opacity="${f==='a'?1:o('jalur')}"><path d="M60 31 82 75" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/><circle cx="86" cy="82" r="9" fill="#06282b" stroke="#fff" stroke-width="5.500"/></g><circle cx="86" cy="82" r="4.400" fill="#f5b52e" opacity="${o('titik')}"/></svg>`};
+$('lgB').innerHTML=logo();
+$('byr').innerHTML=T.bayar.map(b=>`<li><div><h3>${esc(b.nama)}</h3>${b.nomor?`<span class="nomor">${esc(b.nomor)}</span>`:''}<p>${b.atasNama?'a.n. '+esc(b.atasNama):esc(b.ket)}</p></div>${b.nomor?`<button class="b o" type="button" data-salin="${esc(b.nomor)}" aria-label="Salin nomor ${esc(b.nama)}">Salin</button>`:''}${b.gambar?`<img src="${esc(b.gambar)}" alt="Kode ${esc(b.nama)} atas nama ${esc(b.atasNama)}">`:''}</li>`).join('');
+$('krm').innerHTML=T.kirim.map(k=>`<option>${esc(k.nama)}</option>`).join('');const perluAlm=()=>T.kirim[$('krm').selectedIndex]?.alamat;
+$('byrS').innerHTML=T.bayar.map(b=>`<option value="${b.id}">${esc(b.nama)}</option>`).join('');
+
+// ---------- keranjang ----------
+let cart=[];try{cart=(JSON.parse(localStorage.getItem('aufa-cart'))||[]).filter(i=>i.cetak||P[i.id])}catch(e){}
+const kode='AF'+new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit'}).replace(/\D/g,'')+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
+const info=i=>i.cetak?{nama:'Cetak 3D: '+i.nama,ket:i.ket,harga:i.harga}:{nama:P[i.id].nama,ket:P[i.id].preorder?'Pre-order, '+P[i.id].preorder:'',harga:unit(P[i.id],i.q),mulai:P[i.id].mulai};
+const ajak=i=>{const p=P[i.id],g=p?.grosir;if(!g||i.q>=g.min)return'';const k=g.min-i.q;return p.harga*i.q>=g.harga*g.min?`Tambah ${k} lagi, totalnya tetap ${rp(g.harga*g.min)}.`:`Tambah ${k} lagi, harganya turun jadi ${rp(g.harga)} per unit.`};
+const total=()=>cart.reduce((a,i)=>a+(info(i).harga||0)*i.q,0),adaMulai=()=>cart.some(i=>info(i).mulai),adaTanya=()=>cart.some(i=>info(i).harga==null);
+let tt;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)};
+function pesan(){const b=T.bayar.find(x=>x.id===$('byrS').value),k=$('krm').value;
+ return [`Halo Aufa, saya mau pesan (${kode}):`,'',...cart.map((i,n)=>{const f=info(i);return `${n+1}. ${f.nama} x${i.q}: ${f.mulai?'mulai ':''}${f.harga==null?'tanya harga':i.q>1?`${rp(f.harga)} x ${i.q} = ${rp(f.harga*i.q)}`:rp(f.harga)}${f.ket?'\n   '+f.ket:''}`}),'',`Total sementara: ${total()?(adaMulai()?'mulai ':'')+rp(total()):'menunggu konfirmasi'}${total()&&adaTanya()?' (belum termasuk barang yang ditanyakan)':''}`,'',`Nama: ${$('nm').value.trim()}`,`Pengiriman: ${k}`,...(!perluAlm()?[]:[`Alamat: ${$('alm').value.trim()}`]),`Bayar pakai: ${b.nama}`,...($('cat').value.trim()?[`Catatan: ${$('cat').value.trim()}`]:[]),...(cart.some(i=>i.file)?['','File STL saya lampirkan setelah pesan ini.']:[])].join('\n')}
+function render(){try{localStorage.setItem('aufa-cart',JSON.stringify(cart))}catch(e){}
+ $('nCart').textContent=cart.reduce((a,i)=>a+i.q,0);
+ $('isiCart').innerHTML=cart.length?cart.map((i,n)=>{const f=info(i);return `<div class="it"><div><b>${esc(f.nama)}</b>${f.ket?`<p>${esc(f.ket)}</p>`:''}<p>${f.harga==null?'Harga dikonfirmasi di WhatsApp':(f.mulai?'mulai ':'')+rp(f.harga)+' × '+i.q+' = '+rp(f.harga*i.q)}</p>${ajak(i)?`<p class="ajak">${ajak(i)}</p>`:''}</div><div class="q"><button type="button" data-q="${n},-1" aria-label="Kurangi ${esc(f.nama)}">−</button><span>${i.q}</span><button type="button" data-q="${n},1" aria-label="Tambah ${esc(f.nama)}">+</button></div></div>`}).join(''):'<p style="padding:20px 0">Keranjang masih kosong. Tambahkan produk, jasa, atau hasil hitungan cetak 3D.</p>';
+ $('co').hidden=!cart.length;$('co').style.display=cart.length?'':'none';sync()}
+function sync(){const b=T.bayar.find(x=>x.id===$('byrS').value);$('almL').style.display=perluAlm()?'':'none';
+ if($('byrK').dataset.b!==b.id){$('byrK').dataset.b=b.id;$('byrK').innerHTML=(b.nomor?`<b>${esc(b.nomor)}</b>${b.atasNama?' a.n. '+esc(b.atasNama):''}<br>`:'')+'Bayar setelah total dikonfirmasi di WhatsApp.'+(b.gambar?`<br><img src="${esc(b.gambar)}" alt="Kode ${esc(b.nama)}">`:'')}
+ $('tot').textContent=total()?(adaMulai()?'Mulai ':'')+rp(total()):'Dikonfirmasi';$('totK').textContent=(adaTanya()?'Barang bertanda tanya harga belum dihitung. ':'')+(adaMulai()?'Harga jasa mengikuti kerumitan. ':'')+'Belum termasuk ongkir.';$('kirim').href=wa(pesan())}
+const add=o=>{const s=!o.cetak&&cart.find(i=>i.id===o.id);s?s.q+=o.q:cart.push(o);render();toast(info(o).nama+' masuk keranjang')};
+const buka=()=>{render();$('ok').textContent='';$('err').textContent='';if(!$('cart').open)$('cart').showModal()};
+const cek=()=>{const e=!$('nm').value.trim()?['nm','Isi nama dulu supaya pesananmu mudah dikenali.']:perluAlm()&&!$('alm').value.trim()?['alm','Isi alamat supaya ongkir bisa dihitung.']:null;$('err').textContent=e?e[1]:'';if(e)$(e[0]).focus();return !e};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),q=e.target.closest('[data-q]');if(a)add({id:a.dataset.add,q:+(a.dataset.n||1)});const sl=e.target.closest('[data-salin]');if(sl)navigator.clipboard.writeText(sl.dataset.salin).then(()=>toast('Nomor disalin'),()=>toast('Tidak bisa menyalin, catat nomornya: '+sl.dataset.salin));if(q){const [n,d]=q.dataset.q.split(',').map(Number);cart[n].q+=d;if(cart[n].q<1)cart.splice(n,1);render()}});
+$('bukaCart').onclick=buka;$('tutup').onclick=()=>$('cart').close();$('cart').onclick=e=>{if(e.target===$('cart'))$('cart').close()};
+$('co').oninput=sync;$('co').onsubmit=e=>{e.preventDefault();if(cek())$('kirim').click()};
+$('kirim').onclick=e=>{sync();if(!cek())return e.preventDefault();$('ok').textContent='WhatsApp terbuka dengan rincian pesanan. Tekan kirim di sana, karena pesanan belum masuk sebelum kamu mengirimnya.'};
+$('salin').onclick=async()=>{if(!cek())return;try{await navigator.clipboard.writeText(pesan());$('ok').textContent='Rincian disalin. Tempel di chat WhatsApp 0895 4141 10601.'}catch(e){$('ok').textContent='Tidak bisa menyalin di browser ini. Pakai tombol WhatsApp di atas.'}};
+
+// ---------- kalkulator cetak ----------
+const C=T.cetak;let model={nama:'casing board',d:[100,74,30],v:43000,a:33700,file:false},hasil;
+$('bahan').innerHTML=C.bahan.map((b,i)=>`<label><input type="radio" name="bahan" id="b${b.id}" value="${b.id}" ${i?'':'checked'}><span>${b.id}</span></label>`).join('');
+$('isi').innerHTML=[[15,'15%'],[30,'30%'],[60,'60%'],[100,'Padat']].map(([v,l],i)=>`<label><input type="radio" name="isi" id="i${v}" value="${v}" ${i?'':'checked'}><span>${l}</span></label>`).join('');
+const pil=n=>document.querySelector(`[name=${n}]:checked`).value;
+const biaya=(g,b)=>Math.ceil(g*b.perGram/500)*500;
+function hitung(){const b=C.bahan.find(x=>x.id===pil('bahan')),isi=+pil('isi'),s=Math.min(500,Math.max(10,+$('skala').value||100))/100,n=Math.min(500,Math.max(1,Math.floor(+$('jml').value)||1));
+ const v=model.v*s**3,kulit=Math.min(v,model.a*s*s*.84),g=Math.max(1,(kulit+(v-kulit)*isi/100)/1000*b.massa),d=model.d.map(x=>x*s),muat=d.every(x=>x<=C.maks),satu=biaya(g,b),tot=Math.max(C.minimal,satu*n),jam=(g/14+.3)*n;
+ $('bahanK').textContent=b.ket;$('fUkur').textContent=d.map(x=>x.toLocaleString('id-ID',{maximumFractionDigits:1})).join(' × ')+' mm';
+ $('harga').textContent=rp(tot);$('rinci').textContent=`Sekitar ${Math.round(g)} gram per buah, kira-kira ${jam<1?'kurang dari 1':Math.round(jam)} jam cetak. ${tot>satu*n?`Biaya minimal ${rp(C.minimal)}. `:''}Harga akhir setelah file diperiksa.`;
+ $('fWarn').hidden=muat;$('fWarn').textContent=muat?'':`Lebih besar dari bidang cetak ${C.maks} mm. Kecilkan skalanya, atau pesan untuk dicetak per bagian.`;
+ hasil={cetak:1,file:model.file,nama:model.nama,q:1,harga:tot,ket:`${n} buah, ${b.id}, isi ${isi}%, skala ${Math.round(s*100)}%, ${$('fUkur').textContent}, ±${Math.round(g)} g/buah, warna ${$('warna').value.trim()||'bebas'}${muat?'':', perlu dibagi'}`}}
+document.querySelector('.frm').oninput=hitung;$('addCetak').onclick=()=>{hitung();add({...hasil})};
+function bacaSTL(buf){const dv=new DataView(buf),n=buf.byteLength>=84?dv.getUint32(80,true):0;let p;
+ if(n&&84+n*50===buf.byteLength){p=new Float32Array(n*9);for(let i=0;i<n;i++)for(let j=0;j<9;j++)p[i*9+j]=dv.getFloat32(84+i*50+12+j*4,true)}
+ else{const m=[...new TextDecoder().decode(buf).matchAll(/vertex\s+(\S+)\s+(\S+)\s+(\S+)/g)];p=new Float32Array(m.length*3);m.forEach((x,i)=>{for(let j=0;j<3;j++)p[i*3+j]=+x[j+1]})}
+ if(p.length<36||p.length%9)throw 0;
+ let v=0,a=0;const lo=[1/0,1/0,1/0],hi=[-1/0,-1/0,-1/0];
+ for(let i=0;i<p.length;i++){const k=i%3;if(!isFinite(p[i]))throw 0;if(p[i]<lo[k])lo[k]=p[i];if(p[i]>hi[k])hi[k]=p[i]}
+ for(let i=0;i<p.length;i+=9){const [ax,ay,az,bx,by,bz,cx,cy,cz]=[0,1,2,3,4,5,6,7,8].map(j=>p[i+j]-lo[j%3]);v+=(ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx))/6;const ux=bx-ax,uy=by-ay,uz=bz-az,wx=cx-ax,wy=cy-ay,wz=cz-az;a+=Math.hypot(uy*wz-uz*wy,uz*wx-ux*wz,ux*wy-uy*wx)/2}
+ v=Math.abs(v);if(!v)throw 0;return{p,lo,hi,v,a,d:hi.map((x,i)=>x-lo[i])}}
+async function muat(f){if(!f)return;const gagal=s=>{$('fWarn').hidden=false;$('fWarn').textContent=s};
+ if(!/\.stl$/i.test(f.name))return gagal('Kalkulator hanya membaca file STL. Untuk format lain, kirim filenya lewat WhatsApp.');
+ if(f.size>8e7)return gagal('File lebih dari 80 MB. Kirim lewat WhatsApp supaya kami hitung manual.');
+ try{const r=bacaSTL(await f.arrayBuffer());model={nama:f.name.slice(0,80),d:r.d,v:r.v,a:r.a,file:true};$('fNama').textContent=model.nama;hitung();window.tampilSTL?.(r)}catch(e){gagal('File ini tidak terbaca sebagai STL. Coba ekspor ulang dari aplikasi desainmu.')}}
+$('stl').onchange=e=>{muat(e.target.files[0]);e.target.value=''};$('stlB').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('stl').click()}};
+for(const t of ['dragover','dragleave','drop'])$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.toggle('on',t==='dragover');if(t==='drop')muat(e.dataTransfer.files[0])});
+hitung();
+
+// ---------- chatbot ----------
+const log=$('log'),aksi={'Lihat produk':'produk','Buka kalkulator':'cetak','Lihat karya':'karya'};
+let tanya='';
+const kata=(s,k)=>k.length<4?new RegExp('(^|[^a-z0-9])'+k+'($|[^a-z0-9])').test(s):s.includes(k);
+function jawab(s){const t=s.toLowerCase(),g=t.match(/(\d+(?:[.,]\d+)?)\s*(kg|gram|gr|g)\b/);
+ if(g){const n=parseFloat(g[1].replace(',','.'))*(g[2]==='kg'?1000:1),b=C.bahan.find(x=>t.includes(x.id.toLowerCase()))||C.bahan[0];return{jawab:`${n.toLocaleString('id-ID')} gram ${b.id} sekitar ${rp(Math.max(C.minimal,biaya(n,b)))}. Harga akhir setelah file diperiksa.`,tombol:['Buka kalkulator','Pilihan bahan','Chat Aufa']}}
+ let best,sk=0;for(const i of T.bot){const x=i.kata.reduce((a,k)=>a+(kata(t,k)?k.length:0),0);if(x>sk){sk=x;best=i}}
+ return best||{jawab:'Saya belum punya jawaban untuk itu. Pertanyaanmu bisa langsung diteruskan ke Aufa.',tombol:['Chat Aufa','Cara pesan']}}
+const daftar=()=>T.produk.filter(p=>p.jenis==='produk').map(p=>`${p.nama}: ${p.harga==null?'tanya harga':rp(p.harga)}${p.grosir?`, beli ${p.grosir.min} atau lebih ${rp(p.grosir.harga)} per unit`:''}`).join('\n');
+function msg(s,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=s;log.append(d);log.scrollTop=1e6}
+function saran(a){log.querySelectorAll('.sar').forEach(x=>x.remove());const d=document.createElement('div');d.className='sar';for(const s of a){const l=s==='Chat Aufa',b=document.createElement(l?'a':'button');b.textContent=l?'Lanjut ke WhatsApp':s;if(l){b.href=wa('Halo Aufa, '+(tanya?'saya mau tanya: '+tanya:'saya mau tanya soal pesanan.'));b.target='_blank';b.rel='noopener'}else{b.type='button';b.onclick=()=>aksi[s]?($(aksi[s]).scrollIntoView(),innerWidth<700&&tutupChat()):kirim(s)}d.append(b)}log.append(d);log.scrollTop=1e6}
+function kirim(s){s=s.trim();if(!s)return;tanya=s;msg(s,1);const j=jawab(s);setTimeout(()=>{msg(j.jawab.replace('{harga}',daftar()+'\nSemuanya pre-order, sekitar 1 minggu.').replace('{jasa}',T.produk.filter(p=>p.jenis==='jasa').map(p=>`${p.nama}: ${p.mulai?'mulai ':''}${hrg(p)}`).join('\n')));saran(j.tombol)},350)}
+const tutupChat=()=>{$('chat').hidden=true;$('chatB').hidden=false;$('chatB').style.display='';$('chatB').focus()};
+$('chatB').onclick=()=>{$('chat').hidden=false;$('chatB').style.display='none';if(!log.children.length){msg('Halo! Saya bot toko Aufa. Mau tanya apa?');saran(['Harga produk','Hitung cetak 3D','Cara bayar','Area layanan'])}$('tx').focus()};
+$('chatX').onclick=tutupChat;$('chat').onkeydown=e=>{if(e.key==='Escape')tutupChat()};$('say').onsubmit=e=>{e.preventDefault();kirim($('tx').value);$('tx').value=''};
+
+const F=['nm','krm','alm','byrS','cat','skala','jml','warna'],hot=window.claude?.hot;
+hot?.snapshot?.(()=>({cart,f:F.map(i=>$(i).value)}));
+const mulai=d=>{if(d?.cart)cart=d.cart.filter(i=>i.cetak||P[i.id]);d?.f?.forEach((v,i)=>{const e=$(F[i]);e.value=v;if(e.tagName==='SELECT'&&e.selectedIndex<0)e.selectedIndex=0});render();hitung()};
+hot?.ready?hot.ready(mulai):mulai(hot?.data);
+}
+</script>
+<script src="three.min.js"></script>
+<script src="panggung.js"></script>
+</body></html>
