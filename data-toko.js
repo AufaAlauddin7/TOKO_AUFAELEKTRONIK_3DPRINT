@@ -41,14 +41,13 @@ window.TOKO = {
     { id: "j-iot", jenis: "jasa", nama: "Rakit & program ESP32 / STM32", harga: 200000, mulai: true, ket: "Firmware, sensor, dashboard web, dan pengujian alat. Belum termasuk komponen." }
   ],
 
-  // TARIF CETAK 3D (Bambu Lab A1 mini). Ubah sesuai hitunganmu.
+  // TARIF CETAK 3D (Bambu Lab A1 mini). Harga = berat (gram) x perGram.
   cetak: {
     maks: 180,        // mm, ukuran bidang cetak
-    minimal: 15000,   // Rp, biaya minimal per pesanan
     bahan: [
-      { id: "PLA",  perGram: 1000, massa: 1.24, ket: "Pajangan, prototipe, casing dalam ruangan" },
-      { id: "PETG", perGram: 1200, massa: 1.27, ket: "Lebih kuat dan tahan panas, untuk komponen fungsional" },
-      { id: "TPU",  perGram: 1500, massa: 1.21, ket: "Lentur seperti karet, untuk pelindung dan bantalan" }
+      { id: "PLA",  perGram: 500, massa: 1.24, ket: "Pajangan, prototipe, casing dalam ruangan" },
+      { id: "PETG", perGram: 700, massa: 1.27, ket: "Lebih kuat dan tahan panas, untuk komponen fungsional" },
+      { id: "TPU",  perGram: 750, massa: 1.21, ket: "Lentur seperti karet, untuk pelindung dan bantalan" }
     ]
   },
 
@@ -58,10 +57,10 @@ window.TOKO = {
     { kata: ["buku","panduan","box","kotak","isi paket","paket","dapat apa","kelengkapan","modul belajar"], jawab: "Setiap trainer kit dan robot line follower sudah termasuk buku panduan dan box.", tombol: ["Harga produk","Cara pesan"] },
     { kata: ["bayar","pembayaran","qris","transfer","gopay","seabank","rekening","bca","dana","ovo"], jawab: "Bisa pakai QRIS, transfer BCA, SeaBank, atau GoPay. Nomor dan kode QRIS ada di bagian Pembayaran. Bayar setelah total dan ongkir dikonfirmasi di WhatsApp, ya.", tombol: ["Cara pesan","Hitung cetak 3D"] },
     { kata: ["cara pesan","cara order","cara beli","pesan","order","beli","checkout"], jawab: "Masukkan barang ke keranjang, isi nama dan alamat, lalu pilih cara bayar. Pesananmu tersusun otomatis di WhatsApp, tinggal tekan kirim.", tombol: ["Lihat produk","Cara bayar"] },
-    { kata: ["bahan","filament","pla","petg","tpu","material"], jawab: "Ada tiga pilihan. PLA untuk pajangan dan prototipe, PETG untuk komponen yang butuh kuat, TPU untuk yang lentur. Kalau ragu, ceritakan saja dipakai untuk apa.", tombol: ["Ukuran maksimal","Hitung cetak 3D"] },
+    { kata: ["bahan","filament","pla","petg","tpu","material"], jawab: "{gram}\n\nPLA untuk pajangan dan prototipe, PETG untuk komponen yang butuh kuat, TPU untuk yang lentur. Kalau ragu, ceritakan saja dipakai untuk apa.", tombol: ["Ukuran maksimal","Hitung cetak 3D"] },
     { kata: ["ukuran","maksimal","besar","dimensi","cm","mm"], jawab: "Bidang cetaknya 180 × 180 × 180 mm. Benda yang lebih besar masih bisa dibagi beberapa bagian lalu disambung.", tombol: ["Pilihan bahan","Hitung cetak 3D"] },
     { kata: ["stl","file","format","step","3mf","obj","tidak punya","belum punya","desain"], jawab: "File STL bisa langsung dihitung di halaman ini. Untuk 3MF atau STEP, kirim lewat WhatsApp. Belum punya file? Kirim foto, sketsa, atau ukurannya, nanti dibantu desain.", tombol: ["Hitung cetak 3D","Chat Aufa"] },
-    { kata: ["hitung","harga cetak","biaya cetak","cetak","print","3d","estimasi"], jawab: "Buka kalkulator cetak 3D lalu masukkan file STL, atau tulis di sini beratnya, misalnya \"50 gram PETG\".", tombol: ["Buka kalkulator","Pilihan bahan"] },
+    { kata: ["hitung","harga cetak","biaya cetak","per gram","pergram","gram","cetak","print","3d","estimasi"], jawab: "Cetak 3D dihitung per gram.\n{gram}\n\nMasukkan file STL di kalkulator, atau tulis di sini beratnya, misalnya \"50 gram PETG\".", tombol: ["Buka kalkulator","Pilihan bahan"] },
     { kata: ["harga","berapa","murah","diskon","nego"], jawab: "{harga}\n\nHarga cetak 3D bisa dihitung di kalkulator.", tombol: ["Lihat produk","Hitung cetak 3D"] },
     { kata: ["kirim","ongkir","ekspedisi","jne","jnt","alamat","ambil","lokasi","area","surabaya","gresik","antar","cod"], jawab: "Melayani area Surabaya dan Gresik. Pesanan bisa diantar atau diambil sendiri. Ongkir dan titik ambil dikonfirmasi di WhatsApp sebelum kamu membayar.", tombol: ["Cara pesan","Chat Aufa"] },
     { kata: ["lama","kapan","selesai","jadi","estimasi waktu","pre order","preorder","pre-order","ready","stok","po"], jawab: "Trainer kit dan robot line follower dibuat setelah dipesan, kira-kira 1 minggu. Untuk cetak 3D, lamanya tergantung ukuran benda dan antrean. Jadwal pastinya dikonfirmasi di WhatsApp.", tombol: ["Hitung cetak 3D","Chat Aufa"] },

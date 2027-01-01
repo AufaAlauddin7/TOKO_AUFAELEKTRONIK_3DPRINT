@@ -72,16 +72,15 @@ input,select,textarea{width:100%;min-height:46px;padding:10px 12px;font:16px/1.4
 .drop{position:relative;min-height:420px;background:var(--teal);color:var(--deep);display:flex;flex-direction:column;justify-content:space-between;padding:20px}.drop.on{box-shadow:inset 0 0 0 5px var(--deep)}.drop canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.drop>div{position:relative;pointer-events:none}.drop .b{pointer-events:auto}.drop strong{display:block;font:700 18px/1.25 "Red Hat Display",sans-serif;overflow-wrap:anywhere}
 .frm{padding:clamp(20px,3vw,36px);display:grid;gap:18px;align-content:start}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 fieldset{border:0;padding:0;margin:0}legend{font-weight:500;padding:0;margin-bottom:6px}.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{position:relative;flex:1 1 58px}.seg input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;margin:0;cursor:pointer}.seg span{display:grid;place-items:center;min-height:46px;border:1.5px solid light-dark(#7f9a9b,#4d7377);border-radius:6px;font-weight:700}.seg input:checked+span{background:var(--deep);color:#fff;border-color:var(--teal)}.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
-.hint{font-size:14px;color:var(--soft);margin-top:7px}.tot{border-top:2px solid var(--ink);padding-top:16px}.tot b{display:block;font:800 clamp(34px,4.5vw,50px)/1.05 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}.warn{background:var(--gold);color:var(--deep);padding:10px 14px;border-radius:6px;font-weight:500}
+.seg small{display:block;font-size:14px;font-weight:500}@media(max-width:480px){.seg small{font-size:13px}}#bahan span{padding:7px 2px;text-align:center}.hint{font-size:14px;color:var(--soft);margin-top:7px}.tot{border-top:2px solid var(--ink);padding-top:16px}.tot b{display:block;font:800 clamp(34px,4.5vw,50px)/1.05 "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}.warn{background:var(--gold);color:var(--deep);padding:10px 14px;border-radius:6px;font-weight:500}
 @media(max-width:760px){.kit{grid-template-columns:minmax(0,1fr)}.drop{min-height:340px}}
 </style>
-<section class="band calc" id="cetak"><div class="top"><h2>Hitung harga cetak 3D</h2><p>Masukkan file STL untuk melihat berat, ukuran, dan perkiraan harganya. File dibaca di perangkatmu dan tidak diunggah.</p></div>
+<section class="band calc" id="cetak"><div class="top"><h2>Cetak 3D, bayar per gram</h2><p>Harga = berat × tarif bahan, tanpa biaya minimal. Masukkan file STL, atau ketik beratnya kalau sudah tahu.</p></div>
 <div class="kit"><div class="drop" id="drop"><canvas id="cv2" role="img" aria-label="Pratinjau model yang akan dicetak"></canvas><div><strong id="fNama">Contoh: casing board</strong><span id="fUkur"></span></div><div><label class="b" for="stl" tabindex="0" id="stlB">Pilih file STL</label><input class="vh" type="file" id="stl" accept=".stl" tabindex="-1"></div></div>
 <div class="frm"><p class="warn" id="fWarn" role="status" hidden></p>
 <fieldset><legend>Bahan</legend><div class="seg" id="bahan"></div><p class="hint" id="bahanK"></p></fieldset>
 <fieldset><legend>Kepadatan isi</legend><div class="seg" id="isi"></div></fieldset>
-<div class="two"><label>Skala (%)<input type="number" id="skala" min="10" max="500" value="100"></label><label>Jumlah<input type="number" id="jml" min="1" max="500" value="1"></label></div>
-<label>Warna<input id="warna" placeholder="Misalnya putih atau toska" maxlength="40"></label>
+<div class="two"><label>Berat (gram)<input type="number" id="berat" min="1" max="5000" inputmode="numeric"></label><label>Skala (%)<input type="number" id="skala" min="10" max="500" value="100"></label><label>Jumlah<input type="number" id="jml" min="1" max="500" value="1"></label><label>Warna<input id="warna" placeholder="Misal putih" maxlength="40"></label></div>
 <div class="tot"><span>Perkiraan harga</span><b id="harga" aria-live="polite"></b><p class="hint" id="rinci"></p></div>
 <button class="b g" type="button" id="addCetak">Tambah ke keranjang</button></div></div></section>
 
@@ -124,7 +123,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;padding:0;margin-bot
 <details><summary>Melayani daerah mana saja?</summary><p>Surabaya dan Gresik. Pesanan bisa diantar atau diambil sendiri, dan ongkirnya dikonfirmasi sebelum kamu membayar.</p></details>
 <details><summary>Bagaimana hitungan harga paket trainer kit?</summary><p>Harga turun berlaku mulai 3 unit dari tipe yang sama. Basic dan Advance dihitung sendiri-sendiri.</p></details>
 <details><summary>Berapa ukuran cetak terbesar?</summary><p>180 × 180 × 180 mm sekali cetak. Benda yang lebih besar dibagi menjadi beberapa bagian lalu disambung.</p></details>
-<details><summary>Apakah harga di kalkulator sudah pasti?</summary><p>Belum. Itu perkiraan dari volume model. Harga akhir ditentukan setelah file diperiksa, karena penyangga dan posisi cetak ikut memengaruhi pemakaian bahan.</p></details>
+<details><summary>Apakah harga di kalkulator sudah pasti?</summary><p>Tarif per gramnya pasti, beratnya masih perkiraan dari volume model. Berat akhir dihitung setelah file diperiksa, karena penyangga dan posisi cetak ikut memakai bahan.</p></details>
 <details><summary>Bagaimana mengirim file STL?</summary><p>Lampirkan di chat WhatsApp yang sama setelah pesananmu terkirim.</p></details></div></div></section>
 </main>
 
@@ -203,17 +202,17 @@ $('salin').onclick=async()=>{if(!cek())return;try{await navigator.clipboard.writ
 
 // ---------- kalkulator cetak ----------
 const C=T.cetak;let model={nama:'casing board',d:[100,74,30],v:43000,a:33700,file:false},hasil;
-$('bahan').innerHTML=C.bahan.map((b,i)=>`<label><input type="radio" name="bahan" id="b${b.id}" value="${b.id}" ${i?'':'checked'}><span>${b.id}</span></label>`).join('');
+$('bahan').innerHTML=C.bahan.map((b,i)=>`<label><input type="radio" name="bahan" id="b${b.id}" value="${b.id}" ${i?'':'checked'}><span>${b.id}<small>${rp(b.perGram)}/gram</small></span></label>`).join('');
 $('isi').innerHTML=[[15,'15%'],[30,'30%'],[60,'60%'],[100,'Padat']].map(([v,l],i)=>`<label><input type="radio" name="isi" id="i${v}" value="${v}" ${i?'':'checked'}><span>${l}</span></label>`).join('');
 const pil=n=>document.querySelector(`[name=${n}]:checked`).value;
-const biaya=(g,b)=>Math.ceil(g*b.perGram/500)*500;
+const biaya=(g,b)=>Math.round(g*b.perGram);let manual=0;
 function hitung(){const b=C.bahan.find(x=>x.id===pil('bahan')),isi=+pil('isi'),s=Math.min(500,Math.max(10,+$('skala').value||100))/100,n=Math.min(500,Math.max(1,Math.floor(+$('jml').value)||1));
- const v=model.v*s**3,kulit=Math.min(v,model.a*s*s*.84),g=Math.max(1,(kulit+(v-kulit)*isi/100)/1000*b.massa),d=model.d.map(x=>x*s),muat=d.every(x=>x<=C.maks),satu=biaya(g,b),tot=Math.max(C.minimal,satu*n),jam=(g/14+.3)*n;
+ const v=model.v*s**3,kulit=Math.min(v,model.a*s*s*.84),g=manual||Math.max(1,Math.round((kulit+(v-kulit)*isi/100)/1000*b.massa)),d=model.d.map(x=>x*s),muat=d.every(x=>x<=C.maks),satu=biaya(g,b),tot=satu*n,jam=(g/14+.3)*n;
  $('bahanK').textContent=b.ket;$('fUkur').textContent=d.map(x=>x.toLocaleString('id-ID',{maximumFractionDigits:1})).join(' × ')+' mm';
- $('harga').textContent=rp(tot);$('rinci').textContent=`Sekitar ${Math.round(g)} gram per buah, kira-kira ${jam<1?'kurang dari 1':Math.round(jam)} jam cetak. ${tot>satu*n?`Biaya minimal ${rp(C.minimal)}. `:''}Harga akhir setelah file diperiksa.`;
+ if(!manual)$('berat').value=g;$('harga').textContent=rp(tot);$('rinci').textContent=`${g} gram${n>1?` × ${n} buah`:''} × ${rp(b.perGram)}. Kira-kira ${jam<1?'kurang dari 1':Math.round(jam)} jam cetak. Berat akhir dihitung setelah file diperiksa.`;
  $('fWarn').hidden=muat;$('fWarn').textContent=muat?'':`Lebih besar dari bidang cetak ${C.maks} mm. Kecilkan skalanya, atau pesan untuk dicetak per bagian.`;
- hasil={cetak:1,file:model.file,nama:model.nama,q:1,harga:tot,ket:`${n} buah, ${b.id}, isi ${isi}%, skala ${Math.round(s*100)}%, ${$('fUkur').textContent}, ±${Math.round(g)} g/buah, warna ${$('warna').value.trim()||'bebas'}${muat?'':', perlu dibagi'}`}}
-document.querySelector('.frm').oninput=hitung;$('addCetak').onclick=()=>{hitung();add({...hasil})};
+ hasil={cetak:1,file:model.file,nama:manual&&!model.file?'sesuai berat':model.nama,q:1,harga:tot,ket:`${n} buah, ${b.id}, isi ${isi}%, ${manual?'berat diisi sendiri':`skala ${Math.round(s*100)}%, ${$('fUkur').textContent}`}, ${g} g/buah × ${rp(b.perGram)}, warna ${$('warna').value.trim()||'bebas'}${muat?'':', perlu dibagi'}`}}
+document.querySelector('.frm').oninput=e=>{const i=e.target;if(i.id==='berat')manual=Math.min(5000,Math.max(0,Math.round(+i.value)||0));else if(i.name==='isi'||i.id==='skala')manual=0;if(i.id==='berat'&&!manual){$('harga').textContent='–';$('rinci').textContent='Isi berat dalam gram.';hasil=null;return}hitung()};$('addCetak').onclick=()=>{if(!hasil)return $('berat').focus();hitung();add({...hasil})};
 function bacaSTL(buf){const dv=new DataView(buf),n=buf.byteLength>=84?dv.getUint32(80,true):0;let p;
  if(n&&84+n*50===buf.byteLength){p=new Float32Array(n*9);for(let i=0;i<n;i++)for(let j=0;j<9;j++)p[i*9+j]=dv.getFloat32(84+i*50+12+j*4,true)}
  else{const m=[...new TextDecoder().decode(buf).matchAll(/vertex\s+(\S+)\s+(\S+)\s+(\S+)/g)];p=new Float32Array(m.length*3);m.forEach((x,i)=>{for(let j=0;j<3;j++)p[i*3+j]=+x[j+1]})}
@@ -225,7 +224,7 @@ function bacaSTL(buf){const dv=new DataView(buf),n=buf.byteLength>=84?dv.getUint
 async function muat(f){if(!f)return;const gagal=s=>{$('fWarn').hidden=false;$('fWarn').textContent=s};
  if(!/\.stl$/i.test(f.name))return gagal('Kalkulator hanya membaca file STL. Untuk format lain, kirim filenya lewat WhatsApp.');
  if(f.size>8e7)return gagal('File lebih dari 80 MB. Kirim lewat WhatsApp supaya kami hitung manual.');
- try{const r=bacaSTL(await f.arrayBuffer());model={nama:f.name.slice(0,80),d:r.d,v:r.v,a:r.a,file:true};$('fNama').textContent=model.nama;hitung();window.tampilSTL?.(r)}catch(e){gagal('File ini tidak terbaca sebagai STL. Coba ekspor ulang dari aplikasi desainmu.')}}
+ try{const r=bacaSTL(await f.arrayBuffer());model={nama:f.name.slice(0,80),d:r.d,v:r.v,a:r.a,file:true};manual=0;$('fNama').textContent=model.nama;hitung();window.tampilSTL?.(r)}catch(e){gagal('File ini tidak terbaca sebagai STL. Coba ekspor ulang dari aplikasi desainmu.')}}
 $('stl').onchange=e=>{muat(e.target.files[0]);e.target.value=''};$('stlB').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('stl').click()}};
 for(const t of ['dragover','dragleave','drop'])$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.toggle('on',t==='dragover');if(t==='drop')muat(e.dataTransfer.files[0])});
 hitung();
@@ -235,18 +234,18 @@ const log=$('log'),aksi={'Lihat produk':'produk','Buka kalkulator':'cetak','Liha
 let tanya='';
 const kata=(s,k)=>k.length<4?new RegExp('(^|[^a-z0-9])'+k+'($|[^a-z0-9])').test(s):s.includes(k);
 function jawab(s){const t=s.toLowerCase(),g=t.match(/(\d+(?:[.,]\d+)?)\s*(kg|gram|gr|g)\b/);
- if(g){const n=parseFloat(g[1].replace(',','.'))*(g[2]==='kg'?1000:1),b=C.bahan.find(x=>t.includes(x.id.toLowerCase()))||C.bahan[0];return{jawab:`${n.toLocaleString('id-ID')} gram ${b.id} sekitar ${rp(Math.max(C.minimal,biaya(n,b)))}. Harga akhir setelah file diperiksa.`,tombol:['Buka kalkulator','Pilihan bahan','Chat Aufa']}}
+ if(g){const n=parseFloat(g[1].replace(',','.'))*(g[2]==='kg'?1000:1),b=C.bahan.find(x=>t.includes(x.id.toLowerCase()))||C.bahan[0];return{jawab:`${n.toLocaleString('id-ID')} gram ${b.id} × ${rp(b.perGram)} = ${rp(biaya(n,b))}. Berat akhir dihitung setelah file diperiksa.`,tombol:['Buka kalkulator','Pilihan bahan','Chat Aufa']}}
  let best,sk=0;for(const i of T.bot){const x=i.kata.reduce((a,k)=>a+(kata(t,k)?k.length:0),0);if(x>sk){sk=x;best=i}}
  return best||{jawab:'Saya belum punya jawaban untuk itu. Pertanyaanmu bisa langsung diteruskan ke Aufa.',tombol:['Chat Aufa','Cara pesan']}}
 const daftar=()=>T.produk.filter(p=>p.jenis==='produk').map(p=>`${p.nama}: ${p.harga==null?'tanya harga':rp(p.harga)}${p.grosir?`, beli ${p.grosir.min} atau lebih ${rp(p.grosir.harga)} per unit`:''}`).join('\n');
 function msg(s,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=s;log.append(d);log.scrollTop=1e6}
 function saran(a){log.querySelectorAll('.sar').forEach(x=>x.remove());const d=document.createElement('div');d.className='sar';for(const s of a){const l=s==='Chat Aufa',b=document.createElement(l?'a':'button');b.textContent=l?'Lanjut ke WhatsApp':s;if(l){b.href=wa('Halo Aufa, '+(tanya?'saya mau tanya: '+tanya:'saya mau tanya soal pesanan.'));b.target='_blank';b.rel='noopener'}else{b.type='button';b.onclick=()=>aksi[s]?($(aksi[s]).scrollIntoView(),innerWidth<700&&tutupChat()):kirim(s)}d.append(b)}log.append(d);log.scrollTop=1e6}
-function kirim(s){s=s.trim();if(!s)return;tanya=s;msg(s,1);const j=jawab(s);setTimeout(()=>{msg(j.jawab.replace('{harga}',daftar()+'\nSemuanya pre-order, sekitar 1 minggu.').replace('{jasa}',T.produk.filter(p=>p.jenis==='jasa').map(p=>`${p.nama}: ${p.mulai?'mulai ':''}${hrg(p)}`).join('\n')));saran(j.tombol)},350)}
+function kirim(s){s=s.trim();if(!s)return;tanya=s;msg(s,1);const j=jawab(s);setTimeout(()=>{msg(j.jawab.replace('{harga}',daftar()+'\nSemuanya pre-order, sekitar 1 minggu.').replace('{gram}',C.bahan.map(b=>`${b.id}: ${rp(b.perGram)} per gram`).join('\n')).replace('{jasa}',T.produk.filter(p=>p.jenis==='jasa').map(p=>`${p.nama}: ${p.mulai?'mulai ':''}${hrg(p)}`).join('\n')));saran(j.tombol)},350)}
 const tutupChat=()=>{$('chat').hidden=true;$('chatB').hidden=false;$('chatB').style.display='';$('chatB').focus()};
 $('chatB').onclick=()=>{$('chat').hidden=false;$('chatB').style.display='none';if(!log.children.length){msg('Halo! Saya bot toko Aufa. Mau tanya apa?');saran(['Harga produk','Hitung cetak 3D','Cara bayar','Area layanan'])}$('tx').focus()};
 $('chatX').onclick=tutupChat;$('chat').onkeydown=e=>{if(e.key==='Escape')tutupChat()};$('say').onsubmit=e=>{e.preventDefault();kirim($('tx').value);$('tx').value=''};
 
-const F=['nm','krm','alm','byrS','cat','skala','jml','warna'],hot=window.claude?.hot;
+const F=['nm','krm','alm','byrS','cat','skala','jml','warna','berat'],hot=window.claude?.hot;
 hot?.snapshot?.(()=>({cart,f:F.map(i=>$(i).value)}));
 const mulai=d=>{if(d?.cart)cart=d.cart.filter(i=>i.cetak||P[i.id]);d?.f?.forEach((v,i)=>{const e=$(F[i]);e.value=v;if(e.tagName==='SELECT'&&e.selectedIndex<0)e.selectedIndex=0});render();hitung()};
 hot?.ready?hot.ready(mulai):mulai(hot?.data);
