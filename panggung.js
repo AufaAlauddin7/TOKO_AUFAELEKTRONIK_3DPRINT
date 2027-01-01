@@ -91,7 +91,7 @@ else{
 
 let k;try{k=Panggung($('cv2'),{yaw:-.55,pitch:.55,jarak:560,rasio:1.15,t:V(0,8,0)})}catch(e){}
 if(k){alas(k.g);k.g.add(pelat(196,196,7,9,mat('#eef2f1',{roughness:.4}),-13,1.6));const lt=lantai(k,-13.4,330);let isi=casing(plastik('#f4f5f1'));k.g.add(isi);let r0=null;
- const skala=()=>{const s=Math.min(500,Math.max(10,+$('skala').value||100))/100;isi.scale.setScalar(s);const t=r0?r0.d:[100,74,30],m=Math.max(1,Math.max(...t)*s/185);k.jarak=560*m;k.t.y=Math.max(4,t[2]*s*.38);k.kini()};
+ const skala=()=>{const s=1;isi.scale.setScalar(s);const t=r0?r0.d:[100,74,30],m=Math.max(1,Math.max(...t)*s/185);k.jarak=560*m;k.t.y=Math.max(4,t[2]*s*.38);k.kini()};
  window.tampilSTL=r=>{k.g.remove(isi);const q=new THREE.BufferGeometry(),p=new Float32Array(r.p.length),cx=(r.lo[0]+r.hi[0])/2,cy=(r.lo[1]+r.hi[1])/2;for(let i=0;i<p.length;i+=3){p[i]=r.p[i]-cx;p[i+1]=r.p[i+2]-r.lo[2];p[i+2]=-(r.p[i+1]-cy)}q.setAttribute('position',new THREE.BufferAttribute(p,3));q.computeVertexNormals();isi=bayang(new THREE.Mesh(q,plastik('#f4f5f1')));k.g.add(isi);r0=r;skala()};
- $('skala').addEventListener('input',skala);skala()}
+ skala()}
 }

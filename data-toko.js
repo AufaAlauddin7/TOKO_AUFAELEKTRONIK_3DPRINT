@@ -44,6 +44,7 @@ window.TOKO = {
   // TARIF CETAK 3D (Bambu Lab A1 mini). Harga = berat (gram) x perGram.
   cetak: {
     maks: 180,        // mm, ukuran bidang cetak
+    isi: 15,          // %, kepadatan isi untuk menghitung berat dari file STL
     bahan: [
       { id: "PLA",  perGram: 500, massa: 1.24, ket: "Pajangan, prototipe, casing dalam ruangan" },
       { id: "PETG", perGram: 700, massa: 1.27, ket: "Lebih kuat dan tahan panas, untuk komponen fungsional" },
